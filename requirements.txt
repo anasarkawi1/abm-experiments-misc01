@@ -69,6 +69,7 @@ rich                      15.0.0
 rich-click                1.9.9
 rpds-py                   2026.9.1
 scipy                     1.18.1
+seaborn                   0.13.2
 solara                    1.64.1
 solara-server             1.64.1
 solara-ui                 1.64.1
