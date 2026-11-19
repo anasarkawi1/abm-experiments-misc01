@@ -25,7 +25,7 @@ class GameGrid(OrthogonalMooreGrid[Cell]):
             dimensions=dimensions,
             random=random,
             cell_klass=Cell,
-            capacity=None,
+            capacity=1,
             *args, **kwargs)
 
 class GameGridCellAgent(CellAgent):
@@ -35,19 +35,9 @@ class GameGridCellAgent(CellAgent):
             cell: Cell,
             *args, **kwargs):
         super().__init__(model=model, *args, **kwargs)
-        self._cell = cell
-
-    @property
-    def cell(self):
-        return self._cell
-
-    @cell.setter
-    def cell(self, value):
-        if (value is None):
-            raise Exception("An Agent needs a Cell.")
-        else:
-            self._cell = value
+        self.cell: Cell = cell
     
     # Move Function
     def move(self):
-        self.cell = self.cell.neighborhood.select_random_cell()
+        # self.cell = self.cell.neighborhood.select_random_cell()
+        pass

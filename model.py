@@ -29,7 +29,7 @@ class GameModel(Model):
             self._grid = value
 
     def __init__(self,
-                 agent,
+                 agent: type[GameAgent],
                  agentN,
                  dimensions: tuple[int, int]):
         super().__init__(rng=None)
@@ -40,13 +40,11 @@ class GameModel(Model):
             dimensions=dimensions, random=self.random)
 
         # Create agents
-        agents = agent.create_agents(
-            self,
-            self.agentCount,
-            # Randomly select an empty cell as an initial position
-            # self.grid.select_random_empty_cell()
-            self.random.choices(self.grid.all_cells.cells, k=self.agentCount)
-            )
+        for i in range(agentN):
+            agentCreated = agent.create_agents(
+                self,
+                1,
+                cell=self.grid.select_random_empty_cell())
 
     def step(self):
         self.agents.shuffle_do("move")
